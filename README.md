@@ -1,5 +1,7 @@
 # Self-Healing MLOps Pipeline
 
+[![tests](https://github.com/Eesa-11/self-healing-mlops/actions/workflows/tests.yml/badge.svg)](https://github.com/Eesa-11/self-healing-mlops/actions/workflows/tests.yml)
+
 A sentiment-analysis service that **detects model degradation in production and rolls
 itself back automatically**, with no human in the loop.
 
@@ -88,7 +90,8 @@ After about a minute below the threshold the alert fires, Jenkins runs the rollb
 ├── prometheus.yml         # Scrape config and Alertmanager target
 ├── alert.rules.yml        # Confidence-drift alert rule
 ├── alertmanager.yml       # Webhook to the Jenkins rollback job
-└── tests/                 # pytest API tests and Selenium UI test
+├── tests/                 # pytest API tests and Selenium UI test
+└── .github/workflows/     # GitHub Actions: runs the API and UI tests on every push
 ```
 
 The `stable-fallback` branch holds the rule-based model that Jenkins builds into the
