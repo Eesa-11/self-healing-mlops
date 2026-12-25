@@ -1,0 +1,22 @@
+global:
+  resolve_timeout: 5m
+
+route:
+  group_by: ['alertname']
+  group_wait: 10s
+  group_interval: 30s
+  repeat_interval: 5m
+  receiver: 'jenkins-rollback-webhook'
+
+receivers:
+  - name: 'jenkins-rollback-webhook'
+    webhook_configs:
+      # Triggers the Jenkins "rollback-to-stable" job (Generic Webhook Trigger plugin).
+      # Replace JENKINS_HOST and ROLLBACK_TOKEN with your own values.
+      - url: 'http://JENKINS_HOST:8080/generic-webhook-trigger/invoke?token=ROLLBACK_TOKEN'
+        send_resolved: false
+        http_config:
+          basic_auth:
+            username: 'jenkins-user'
+            # Jenkins API token, kept out of the repo in a file on the Alertmanager host
+            password_file: '/etc/alertmanager/jenkins_api_token'
